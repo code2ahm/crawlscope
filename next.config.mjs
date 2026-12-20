@@ -13,6 +13,16 @@ export default {
       "./node_modules/@sparticuz/chromium/bin/**/*",
       "./node_modules/lighthouse/**/*",
       "./node_modules/axe-core/axe.min.js",
+      // Lighthouse resolves these audits and gatherers dynamically during navigation.
+      ...[
+        "http-link-header",
+        "js-library-detector",
+        "speedline-core",
+        "jpeg-js",
+        "image-ssim",
+        "csp_evaluator",
+        "robots-parser",
+      ].map((name) => "./node_modules/" + name + "/**/*"),
     ],
   },
 };
