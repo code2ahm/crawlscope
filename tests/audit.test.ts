@@ -163,3 +163,19 @@ test("a weak category drives urgency even when the average is high", () => {
   assert.equal(summarize({ ...scores, performance: 50 })?.priority, "planned");
   assert.equal(summarize({ ...scores, performance: 90 })?.priority, "monitor");
 });
+
+test("missing Speed Index explains a withheld performance score without inventing a value", () => {
+  const report = empty();
+  readLighthouse(report, {
+    categories: {
+      performance: {
+        score: null,
+        auditRefs: [{ id: "speed-index", weight: 10 }],
+      },
+    },
+    audits: { "speed-index": { score: null, scoreDisplayMode: "error" } },
+  } as unknown as import("lighthouse").Result);
+  assert.match(report.warnings[0], /Speed Index/);
+  assert.equal(report.lighthouse.performance, undefined);
+  assert.equal(summarize(report.lighthouse), null);
+});

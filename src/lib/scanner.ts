@@ -44,19 +44,32 @@ async function launch(signal: AbortSignal) {
   }
   if (!executablePath) throw Error("Chrome unavailable");
   signal.throwIfAborted();
-  return puppeteer.launch({
-    executablePath,
-    headless: true,
-    pipe: true,
-    timeout: 9000,
-    args: [
-      ...args,
-      "--proxy-server=" + proxy,
-      "--proxy-bypass-list=<-loopback>",
-      "--disable-quic",
-      "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
-    ],
-  });
+  const startBrowser = (flags: string[]) =>
+    puppeteer.launch({
+      executablePath,
+      headless: true,
+      pipe: true,
+      timeout: 9000,
+      args: [
+        ...flags,
+        "--proxy-server=" + proxy,
+        "--proxy-bypass-list=<-loopback>",
+        "--disable-quic",
+        "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+      ],
+    });
+  // Prefer separate renderer processes so expensive rendering and trace
+  // capture do not share a process. Some Lambda hosts require single-process.
+  if (!args.includes("--single-process")) return startBrowser(args);
+  const isolated = args.filter(
+    (flag) => flag !== "--single-process" && flag !== "--in-process-gpu",
+  );
+  try {
+    return await startBrowser(isolated);
+  } catch {
+    signal.throwIfAborted();
+    return startBrowser(args);
+  }
 }
 
 async function capture(page: Page) {

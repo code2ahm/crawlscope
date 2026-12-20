@@ -396,6 +396,33 @@ function evidence(details: unknown) {
 export function readLighthouse(report: AuditReport, lhr: Result) {
   if (lhr.runtimeError) throw Error(lhr.runtimeError.code);
   const seen = new Set<string>();
+  const perf = lhr.categories.performance;
+  if (perf && perf.score == null) {
+    const missing = perf.auditRefs
+      .filter((ref) => ref.weight > 0 && lhr.audits[ref.id]?.score == null)
+      .map((ref) => ref.id);
+    const names: Record<string, string> = {
+      "speed-index": "Speed Index",
+      "first-contentful-paint": "First Contentful Paint",
+      "largest-contentful-paint": "Largest Contentful Paint",
+      "total-blocking-time": "Total Blocking Time",
+      "cumulative-layout-shift": "Cumulative Layout Shift",
+    };
+    if (missing.length) {
+      const labels = missing.map((id) => names[id] || id).join(", ");
+      report.warnings.push(
+        "Lighthouse could not calculate " +
+          labels +
+          ". The Performance and overall scores are unavailable. Other measurements are shown separately.",
+      );
+      for (const id of missing)
+        console.warn(
+          "Unscored Lighthouse metric",
+          id,
+          lhr.audits[id]?.errorMessage?.slice(0, 180),
+        );
+    }
+  }
   const checks: Finding[] = [];
   for (const key of [
     "performance",
