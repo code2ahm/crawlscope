@@ -1,91 +1,85 @@
-import { NextRequest, NextResponse } from "next/server";
-import type { ScanResponse } from "@/types/audit";
+import { target } from "@/lib/network";
+import { scanWebsite } from "@/lib/scanner";
+import type { ScanEvent } from "@/types/audit";
 
-const SCAN_DEADLINE_MS = 54_000;
-const ROUTE_TIMEOUT_MS = 56_000;
-
-export const maxDuration = 60;
+export const maxDuration = 120;
 export const dynamic = "force-dynamic";
+let active = 0;
 
-function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const timeout = setTimeout(() => {
-      reject(
-        new Error(
-          "Scan timed out before CrawlScope could finish. Try a lighter page or run the scan again.",
-        ),
-      );
-    }, ms);
-
-    promise.then(
-      (value) => {
-        clearTimeout(timeout);
-        resolve(value);
-      },
-      (err) => {
-        clearTimeout(timeout);
-        reject(err);
-      },
-    );
-  });
-}
-
-export async function POST(
-  req: NextRequest,
-): Promise<NextResponse<ScanResponse>> {
-  let url = "";
-
+export async function POST(req: Request) {
+  const body = await req.json().catch(() => null);
+  let url: URL;
   try {
-    const body = await req.json().catch(() => null);
-    const rawUrl: string = body?.url ?? "";
-
-    if (!rawUrl) {
-      return NextResponse.json(
-        { success: false, error: "URL is required" },
-        { status: 400 },
-      );
-    }
-
-    url = rawUrl.trim();
-    if (!/^https?:\/\//i.test(url)) url = "https://" + url;
-    try {
-      new URL(url);
-    } catch {
-      return NextResponse.json(
-        { success: false, error: "Invalid URL format" },
-        { status: 400 },
-      );
-    }
-
-    const { scanWebsite } = await import("@/lib/scanner");
-    const report = await withTimeout(
-      scanWebsite(url, { deadlineAt: Date.now() + SCAN_DEADLINE_MS }),
-      ROUTE_TIMEOUT_MS,
-    );
-
-    return NextResponse.json({ success: true, report });
-  } catch (err: unknown) {
-    console.error("[CrawlScope scan error]", err);
-    const message =
-      err instanceof Error ? err.message : "Unknown error during scan";
-    const errorCode =
-      err instanceof Error && err.name === "HumanVerificationError"
-        ? "human_verification"
-        : message.toLowerCase().includes("timed out")
-          ? "timeout"
-          : "scan_failed";
-
-    if (errorCode === "timeout" && url) {
-      const { createTimeoutReport } = await import("@/lib/scanner");
-      return NextResponse.json({
-        success: true,
-        report: createTimeoutReport(url, message),
-      });
-    }
-
-    return NextResponse.json(
-      { success: false, error: message, errorCode },
-      { status: 500 },
+    url = target(body?.url);
+    if (body.device && !["mobile", "desktop"].includes(body.device))
+      throw Error();
+  } catch {
+    return Response.json(
+      {
+        success: false,
+        error:
+          "Enter a public HTTP or HTTPS website, such as example.com, and select mobile or desktop.",
+      },
+      { status: 400 },
     );
   }
+  if (active >= 2)
+    return Response.json(
+      {
+        success: false,
+        error: "Both scan slots are busy. Please try again in a moment.",
+      },
+      { status: 429 },
+    );
+  const cancel = new AbortController();
+  const signal = AbortSignal.any([req.signal, cancel.signal]);
+  async function scan(emit: (event: ScanEvent) => void): Promise<ScanEvent> {
+    active++;
+    try {
+      const report = await scanWebsite(
+        url,
+        body.device || "desktop",
+        (stage) => emit({ stage }),
+        signal,
+      );
+      return { success: true, report };
+    } catch {
+      return {
+        success: false,
+        error:
+          "We could not read a public page at this address. Check the URL and try again. The site may be offline, private or too slow to respond.",
+      };
+    } finally {
+      active--;
+    }
+  }
+  if (!req.headers.get("accept")?.includes("application/x-ndjson")) {
+    const data = await scan(() => {});
+    return Response.json(data, {
+      status: "success" in data && data.success ? 200 : 422,
+    });
+  }
+  const stream = new ReadableStream({
+    async start(controller) {
+      const send = (event: ScanEvent) => {
+        if (!signal.aborted)
+          controller.enqueue(
+            new TextEncoder().encode(JSON.stringify(event) + "\n"),
+          );
+      };
+      send(await scan(send));
+      if (!cancel.signal.aborted) controller.close();
+    },
+    cancel() {
+      cancel.abort();
+    },
+  });
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "application/x-ndjson",
+      "Cache-Control": "no-store, no-transform",
+      "X-Accel-Buffering": "no",
+      "Content-Encoding": "identity",
+    },
+  });
 }

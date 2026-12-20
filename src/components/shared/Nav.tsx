@@ -1,67 +1,80 @@
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-const NAV_LINKS = [
-  { label: "Features", href: "/features" },
-  { label: "Docs", href: "/docs" },
-  { label: "API", href: "/api-page" },
-  {
-    label: "GitHub",
-    href: "https://github.com/code2ahm/crawlscope",
-    external: true,
-  },
-];
-
-export function Nav() {
-  const pathname = usePathname();
-
+import {
+  ArrowUpRight,
+  Github,
+  Menu,
+  Search,
+  ShieldCheck,
+  Layers3,
+  BookOpen,
+  Terminal,
+  ChartNoAxesCombined,
+} from "lucide-react";
+import * as Dropdown from "@radix-ui/react-dropdown-menu";
+export function Logo() {
   return (
-    <>
-      <nav className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/60 bg-white/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href="/" className="group flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 transition-colors group-hover:bg-slate-700">
-              <Search className="h-3.5 w-3.5 text-white" />
-            </div>
-            <span className="text-[15px] font-bold tracking-tight text-slate-900">
-              CrawlScope
-            </span>
-          </Link>
-          <div className="flex items-center gap-0.5 overflow-x-auto rounded-xl bg-white/45 p-1 sm:gap-1 sm:bg-transparent sm:p-0">
-            {NAV_LINKS.map((l) =>
-              l.external ? (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-press whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100/70 hover:text-slate-900 sm:px-3 sm:text-sm"
-                >
-                  {l.label}
-                </a>
-              ) : (
-                <Link
-                  key={l.label}
-                  href={l.href}
-                  className={cn(
-                    "btn-press whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium sm:px-3 sm:text-sm",
-                    pathname === l.href
-                      ? "bg-slate-100 text-slate-900"
-                      : "text-slate-500 hover:bg-slate-100/70 hover:text-slate-900",
-                  )}
-                >
-                  {l.label}
-                </Link>
-              ),
-            )}
-          </div>
+    <Link className="logo" href="/">
+      <span>
+        <Search size={16} color="white" />
+      </span>
+      CrawlScope
+    </Link>
+  );
+}
+const pages = [
+  ["Features", "/features", Layers3],
+  ["Sample report", "/sample", ChartNoAxesCombined],
+  ["Docs", "/docs", BookOpen],
+  ["API", "/api-page", Terminal],
+  ["Privacy", "/privacy", ShieldCheck],
+] as const;
+export function Nav() {
+  const path = usePathname();
+  return (
+    <header>
+      <nav>
+        <Logo />
+        <div>
+          {pages.map(([name, href]) => (
+            <Link
+              aria-current={path === href ? "page" : undefined}
+              key={href}
+              href={href}
+            >
+              {name}
+            </Link>
+          ))}
         </div>
+        <a
+          className="git"
+          href="https://github.com/code2ahm/crawlscope"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Github size={17} />
+          GitHub
+          <ArrowUpRight size={15} />
+        </a>
+        <Dropdown.Root modal={false}>
+          <Dropdown.Trigger className="hamburger" aria-label="Navigation">
+            <Menu size={22} />
+          </Dropdown.Trigger>
+          <Dropdown.Portal>
+            <Dropdown.Content className="popup" sideOffset={10} align="end">
+              {pages.map(([name, href, Icon]) => (
+                <Dropdown.Item key={href} asChild>
+                  <Link href={href} data-selected={path === href}>
+                    <Icon size={17} />
+                    {name}
+                  </Link>
+                </Dropdown.Item>
+              ))}
+            </Dropdown.Content>
+          </Dropdown.Portal>
+        </Dropdown.Root>
       </nav>
-      <div className="h-14" />
-    </>
+    </header>
   );
 }

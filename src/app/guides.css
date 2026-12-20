@@ -1,0 +1,471 @@
+/* Guides and feature index */
+.guideHero {
+  background:
+    linear-gradient(0deg, #f6f9fd, transparent 25%, transparent 75%, #f6faff),
+    url(/alpine.webp) center 45% / cover;
+  min-height: 288px;
+  padding: 60px 20px 75px;
+  text-align: center;
+}
+.guideHero > div {
+  max-width: 660px;
+  margin: auto;
+}
+.guideHero small,
+.guideHero a,
+.featureBody a,
+.back,
+.guide h2 a,
+.toc a,
+.snippet > div,
+.endpoint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guideHero small {
+  justify-content: center;
+  text-transform: uppercase;
+  color: var(--blue);
+  letter-spacing: 0.12em;
+  font-weight: 650;
+  font-size: 12px;
+}
+.guideHero h1 {
+  font-size: clamp(35px, 4.4vw, 66px);
+  margin: 14px 0;
+  letter-spacing: -0.06em;
+}
+.guideHero p {
+  max-width: 570px;
+  margin: auto;
+  font-size: 17px;
+  color: #435471;
+}
+.guideHero .primary {
+  display: inline-flex;
+  margin-top: 20px;
+}
+.guideBody,
+.featureBody {
+  width: min(1110px, 92%);
+  margin: 0 auto;
+}
+.guideBody {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 58px;
+  align-items: start;
+}
+.toc {
+  position: sticky;
+  top: 32px;
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+}
+.toc > b {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #62748e;
+  padding: 0 12px 12px;
+}
+.toc a {
+  font-size: 14px;
+  font-weight: 500;
+  color: #475c79;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+}
+.toc span {
+  color: #8394ae;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.toc a[aria-current],
+.toc a:hover {
+  background: #e7efff;
+  color: #225bed;
+}
+.toc a[aria-current] span {
+  color: inherit;
+}
+.toc > div {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.toc > div a {
+  justify-content: space-between;
+  color: var(--blue);
+}
+.guide section,
+.featureGrid article,
+.formats a {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #284d8210;
+}
+.guide section {
+  padding: 32px 36px;
+  scroll-margin-top: 24px;
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+.guide h2 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 22px;
+  font-size: 24px;
+}
+.guide h2 span {
+  color: var(--blue);
+  background: #eaf1ff;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px;
+  letter-spacing: 0;
+}
+.guide h2 a {
+  color: inherit;
+}
+.guide h2 svg {
+  color: #7992bd;
+  opacity: 0;
+}
+.guide h2 a:hover svg,
+.guide section:target svg {
+  opacity: 1;
+}
+.guide h3 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  margin: 24px 0 9px;
+}
+.guide p,
+.guide li,
+.guide dd {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #455976;
+}
+.guide section p + p {
+  margin-top: 13px;
+}
+.guide ol {
+  padding-left: 20px;
+}
+.guide li {
+  padding: 4px 0 4px 5px;
+}
+.guide li::marker {
+  font-weight: 600;
+  color: var(--blue);
+}
+.guide blockquote {
+  margin: 22px 0 0;
+  background: #f1f6ff;
+  border-radius: 0 10px 10px 0;
+  padding: 16px 19px;
+  color: #365080;
+  border-left: 3px solid #4e82ff;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.guide dl {
+  margin: 16px 0 0;
+}
+.guide dl > div {
+  grid-template-columns: 28% auto;
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+}
+.guide dt {
+  font-weight: 570;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.guide dt small {
+  display: block;
+  color: #62779c;
+  font-weight: 400;
+}
+.bands {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+.bands b {
+  flex: 1;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--tone);
+  font-size: 18px;
+}
+.bands small {
+  display: block;
+  font-size: 13px;
+  font-weight: 480;
+}
+.snippet {
+  background: #101c35;
+  color: #e2edff;
+  border-radius: 13px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.snippet pre,
+.endpoint {
+  font:
+    13px/1.8 Consolas,
+    monospace;
+}
+.snippet pre {
+  margin: 0;
+  background: none;
+  padding: 20px 23px;
+  white-space: pre;
+  overflow: auto;
+}
+.snippet > div {
+  justify-content: space-between;
+  padding: 10px 16px 10px 22px;
+  color: #bbceee;
+  background: #1d2c4b;
+  font-size: 13px;
+}
+.snippet button {
+  font-size: 12px;
+  padding: 6px 9px;
+  color: white;
+  background: #34496d;
+  border: 0;
+  border-radius: 6px;
+}
+.endpoint {
+  padding: 10px;
+  background: #f2f6fc;
+  border-radius: 9px;
+  margin-bottom: 15px;
+}
+.endpoint b {
+  color: #10755e;
+  background: #dbf7ee;
+  border-radius: 6px;
+  padding: 2px 10px;
+}
+.featureGrid,
+.formats > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.featureGrid article {
+  padding: 26px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.featureGrid article:hover,
+.formats a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+.featureGrid article > span {
+  display: inline-flex;
+  padding: 12px;
+  background: #eaf1ff;
+  color: var(--blue);
+  border-radius: 13px;
+}
+.featureGrid article:nth-child(3n + 2) > span {
+  background: #e3f8f3;
+  color: #108065;
+}
+.featureGrid article:nth-child(3n) > span {
+  background: #f2ecff;
+  color: #7651d9;
+}
+.featureGrid h2 {
+  margin: 20px 0 10px;
+}
+.featureGrid p {
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.featureGrid article > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #465679;
+  margin-top: 10px;
+}
+.featureGrid article > div svg {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.process {
+  margin: 48px auto;
+  background:
+    radial-gradient(circle at 0 100%, #224cac, transparent 45%), #0c1c38;
+  color: white;
+  padding: 48px;
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 56px;
+  align-items: center;
+}
+.process h2,
+.formats h2 {
+  font-size: 30px;
+  margin: 15px 0;
+}
+.process p {
+  color: #c5d5ef;
+}
+.process a {
+  margin-top: 22px;
+  color: white;
+}
+.process ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stages;
+}
+.process li {
+  counter-increment: stages;
+  position: relative;
+  padding-left: 48px;
+}
+.process li + li {
+  margin-top: 19px;
+}
+.process li:before {
+  content: counter(stages);
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #ffffff18;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  font-size: 13px;
+}
+.process li p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.formats {
+  text-align: center;
+}
+.formats > div {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 22px;
+}
+.formats a {
+  flex-direction: column;
+  padding: 24px;
+  transition: transform 0.2s;
+}
+.formats b {
+  color: var(--ink);
+}
+.formats small {
+  color: var(--muted);
+}
+@media (max-width: 970px) {
+  .guideBody {
+    gap: 20px;
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+  .featureGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .process {
+    padding: 30px;
+    gap: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .guideHero {
+    padding: 40px 15px 60px;
+    min-height: 0;
+    background-size: cover;
+    background-position: center 35%;
+  }
+  .guideHero p {
+    font-size: 15px;
+  }
+  .guideBody {
+    display: block;
+  }
+  .toc {
+    display: flex;
+    overflow: auto;
+    position: relative;
+    top: auto;
+    margin: 0 0 12px;
+    padding: 0 0 6px;
+  }
+  .toc > b,
+  .toc > div {
+    display: none;
+  }
+  .toc a {
+    white-space: nowrap;
+    background: white;
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .guide section {
+    padding: 21px;
+  }
+  .guide h2 {
+    font-size: 20px;
+    gap: 9px;
+  }
+  .guide dl > div {
+    display: block;
+  }
+  .guide dt {
+    margin-bottom: 4px;
+  }
+  .guide p,
+  .guide li,
+  .guide dd {
+    font-size: 14px;
+  }
+  .bands b {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .bands small {
+    font-size: 11px;
+  }
+  .process,
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+  .process {
+    margin: 24px 0;
+    padding: 22px;
+  }
+  .formats > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .formats a {
+    padding: 15px 4px;
+  }
+}

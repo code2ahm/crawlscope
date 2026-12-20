@@ -1,9 +1,11 @@
+import { siteUrl } from "@/lib/metadata";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://crawlscope.vercel.app";
+  const base = siteUrl;
 
   return [
+    { url: base + "/sample", changeFrequency: "monthly", priority: 0.7 },
     {
       url: base,
       lastModified: new Date(),

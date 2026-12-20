@@ -1,213 +1,271 @@
-import { Nav } from "@/components/shared/Nav";
-import { Footer } from "@/components/shared/Footer";
-import type { Metadata } from "next";
-import {
-  BookOpen,
-  Terminal,
-  Zap,
-  AlertCircle,
-  CheckCircle2,
-} from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
+export const metadata = pageMetadata(
+  "/docs",
+  "Website audit guide",
+  "Learn how to run a desktop or mobile audit, interpret Lighthouse scores, compare repeated scans, investigate partial results and export your findings.",
+);
+import { Guide } from "@/components/Guide";
+import { comparisonNote } from "@/lib/summary";
 
-export const metadata: Metadata = {
-  title: "Docs — CrawlScope",
-  description:
-    "Learn how CrawlScope works, what it scans, and how to interpret your audit report.",
-};
-
-const SECTIONS = [
-  {
-    id: "getting-started",
-    title: "Getting Started",
-    icon: BookOpen,
-    color: "#3b82f6",
-    content: [
-      {
-        heading: "What is CrawlScope?",
-        body: "CrawlScope is a free website auditing tool that combines Google Lighthouse with deep HTML analysis via Puppeteer and Cheerio. Enter any public URL and get a full SEO, Performance, Accessibility, and Technical Health report in under 90 seconds.",
-      },
-      {
-        heading: "How to run a scan",
-        body: "Navigate to the homepage, paste your URL into the input field (with or without https://), and click Scan Website. CrawlScope will launch a real browser, run Lighthouse, parse your HTML, capture screenshots, and return a prioritised report.",
-      },
-      {
-        heading: "What counts as a public URL?",
-        body: "Any URL accessible without a login — homepages, blog posts, product pages, landing pages, and documentation pages all work. Pages behind authentication, localhost addresses, and IP addresses are not supported.",
-      },
-    ],
-  },
-  {
-    id: "understanding-scores",
-    title: "Understanding Scores",
-    icon: Zap,
-    color: "#8b5cf6",
-    content: [
-      {
-        heading: "Overall Score",
-        body: "A weighted average of your Lighthouse scores: Performance (30%), SEO (30%), Accessibility (20%), and Best Practices (20%). A score of 90+ is Excellent, 70–89 is Good, 50–69 Needs Work, and below 50 is Poor.",
-      },
-      {
-        heading: "Lighthouse Categories",
-        body: "Performance measures how fast your page loads and responds. SEO measures how well search engines can discover and index your content. Accessibility measures WCAG 2.1 Level AA compliance. Best Practices measures general web hygiene.",
-      },
-      {
-        heading: "Core Web Vitals",
-        body: "LCP (Largest Contentful Paint) measures load speed. CLS (Cumulative Layout Shift) measures visual stability. INP (Interaction to Next Paint) measures responsiveness. TTFB (Time to First Byte) measures server speed. FCP (First Contentful Paint) measures perceived load speed.",
-      },
-    ],
-  },
-  {
-    id: "audit-checks",
-    title: "Audit Checks",
-    icon: CheckCircle2,
-    color: "#10b981",
-    content: [
-      {
-        heading: "SEO (12 checks)",
-        body: "Title tag, meta description, H1 tag count, canonical tag, JSON-LD structured data, Open Graph tags (title, description, image), HTML lang attribute, robots meta, internal link count, and HTTPS.",
-      },
-      {
-        heading: "Performance (11 checks)",
-        body: "Render-blocking resources, next-gen image formats, image optimisation, text compression, browser caching, JavaScript minification, CSS minification, unused JavaScript, unused CSS, third-party script impact, and viewport meta tag.",
-      },
-      {
-        heading: "Accessibility (12 checks)",
-        body: "Alt text coverage, colour contrast (WCAG AA 4.5:1), HTML lang attribute, ARIA attribute validity, ARIA role validity, interactive ARIA labels, button names, link names, form input labels, skip navigation link, list structure, and focus traps.",
-      },
-      {
-        heading: "Technical (9 checks)",
-        body: "HTTPS enforcement, HTTP 200 status, canonical tag, mobile viewport, deprecated HTML elements, vulnerable JS libraries, passive event listeners, robots.txt, and page load time.",
-      },
-      {
-        heading: "Content (6 checks)",
-        body: "Title length (50–60 chars), meta description length (140–160 chars), heading hierarchy (H1→H6), word count (300+ words), H1 and H2 presence, and internal link count.",
-      },
-    ],
-  },
-  {
-    id: "priority-fixes",
-    title: "Priority Fixes",
-    icon: AlertCircle,
-    color: "#ef4444",
-    content: [
-      {
-        heading: "What are Priority Fixes?",
-        body: "The most impactful issues found during your scan, surfaced at the top of your report. Each fix includes: what the issue is, why it matters for SEO or UX, the recommended fix, and the expected impact after fixing.",
-      },
-      {
-        heading: "Severity levels",
-        body: "Critical issues have the highest impact on search visibility or user experience and should be addressed immediately. Warnings are significant but less urgent. Info items are best-practice suggestions.",
-      },
-      {
-        heading: "How fixes are prioritised",
-        body: "HTTPS issues always appear first. Missing canonical tags, missing meta descriptions, images without alt text, render-blocking resources, missing structured data, colour contrast failures, and large unused JavaScript bundles follow in decreasing severity.",
-      },
-    ],
-  },
-  {
-    id: "exporting",
-    title: "Exporting Reports",
-    icon: Terminal,
-    color: "#f59e0b",
-    content: [
-      {
-        heading: "Markdown (.md)",
-        body: "Full report formatted for GitHub, Notion, or any markdown editor. Includes scores, vitals, all audit checks, and priority fixes with tables and checklists.",
-      },
-      {
-        heading: "HTML (.html)",
-        body: "A self-contained, printable HTML page with inline styles. Opens in any browser. Useful for sharing with clients or stakeholders who don't need a live app.",
-      },
-      {
-        heading: "PDF",
-        body: "Opens your HTML export in a new window and triggers the browser print dialog set to A4 layout. Save as PDF from your browser's print menu.",
-      },
-      {
-        heading: "JSON (.json)",
-        body: "The raw AuditReport object as structured JSON. Useful for importing into your own tooling, dashboards, or CI pipelines.",
-      },
-    ],
-  },
-];
-
-export default function DocsPage() {
+export default function Docs() {
   return (
-    <div className="relative min-h-screen flex flex-col">
-      <div
-        className="fixed inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(ellipse 30% 60% at 0% 50%, #c8cdd6 0%, transparent 70%), radial-gradient(ellipse 30% 60% at 100% 50%, #c8cdd6 0%, transparent 70%), #eef1f5",
-        }}
-      />
-      <Nav />
-      <main className="flex-1 max-w-5xl mx-auto px-6 pt-16 pb-24 w-full">
-        <div className="mb-12">
-          <span className="inline-flex items-center gap-2 bg-white/80 border border-slate-200 rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-600 mb-6">
-            <BookOpen className="w-3.5 h-3.5 text-blue-500" />
-            Documentation
-          </span>
-          <h1 className="text-4xl font-extrabold tracking-[-0.04em] text-slate-900 leading-tight mb-3">
-            CrawlScope Docs
-          </h1>
-          <p className="text-base text-slate-500 max-w-xl">
-            Everything you need to understand what CrawlScope scans, how scores
-            are calculated, and how to act on your results.
-          </p>
-        </div>
-        <div className="grid lg:grid-cols-[220px_1fr] gap-8">
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-1">
-              {SECTIONS.map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[12.5px] font-medium text-slate-500 hover:text-slate-900 hover:bg-white/60 transition-all"
-                >
-                  <s.icon
-                    className="w-3.5 h-3.5 shrink-0"
-                    style={{ color: s.color }}
-                  />
-                  {s.title}
-                </a>
-              ))}
+    <Guide
+      kind="Documentation"
+      title="Using CrawlScope"
+      intro="From your first scan to a verified fix. Learn what each check measures, where to find the evidence and how to compare results."
+      sections={[
+        [
+          "getting-started",
+          "Getting started",
+          <>
+            <h3>Run your first audit</h3>
+            <ol>
+              <li>
+                Open the <a href="/">scanner</a> and paste a public page
+                address. A domain without a scheme opens over HTTPS.
+              </li>
+              <li>
+                Choose Desktop or Mobile. This affects the Lighthouse viewport,
+                device profile and throttling settings.
+              </li>
+              <li>
+                Select Run audit. The live view follows the browser and
+                Lighthouse stages. You can cancel at any point.
+              </li>
+              <li>
+                Review the final URL and warnings before interpreting scores. A
+                redirect can change the page being measured.
+              </li>
+            </ol>
+            <h3>Which URLs work?</h3>
+            <p>
+              Use an HTTP or HTTPS page on its default port. Local networks,
+              embedded credentials and custom ports are excluded. A scan covers
+              one page and its resources. To audit a product page and the
+              checkout, run each public URL separately.
+            </p>
+            <blockquote>
+              Try the <a href="/sample">sample report</a> to explore the
+              controls without requesting a website.
+            </blockquote>
+          </>,
+        ],
+        [
+          "understanding-scores",
+          "Understanding scores",
+          <>
+            <p>
+              Each ring displays a Lighthouse category score out of 100.
+              Performance combines weighted lab measurements. Accessibility, SEO
+              and Best Practices use their own sets of checks. The number of
+              passed checks alone cannot predict a category score.
+            </p>
+            <div className="bands">
+              <b className="good">
+                90–100 <small>Good</small>
+              </b>
+              <b className="medium">
+                50–89 <small>Needs work</small>
+              </b>
+              <b className="bad">
+                0–49 <small>Poor</small>
+              </b>
             </div>
-          </aside>
-          <div className="space-y-12">
-            {SECTIONS.map((s) => (
-              <section key={s.id} id={s.id} className="scroll-mt-24">
-                <div className="flex items-center gap-3 mb-6">
-                  <div
-                    className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: s.color + "18" }}
-                  >
-                    <s.icon className="w-4 h-4" style={{ color: s.color }} />
-                  </div>
-                  <h2 className="text-xl font-bold text-slate-900 tracking-tight">
-                    {s.title}
-                  </h2>
+            <h3>How the overall score works</h3>
+            <p>
+              CrawlScope averages the four Lighthouse category scores equally
+              and rounds to the nearest whole number. A missing category
+              prevents the calculation. A zero counts toward the average.
+            </p>
+            <p>
+              Any category below 50 calls for immediate review. If the lowest
+              score is between 50 and 89, plan improvements. If every category
+              reaches 90, monitor changes and check the remaining issues. These
+              recommendations are based on automated checks only.
+            </p>
+            <h3>Why can scores change?</h3>
+            <p>{comparisonNote}</p>
+            <p>
+              Missing scores appear as a dash. If no category is available, the
+              score panel stays hidden. A genuine zero is still shown.
+            </p>
+          </>,
+        ],
+        [
+          "measurements",
+          "Lab measurements",
+          <>
+            <p>
+              The marker on each bar shows the target. Expand the metric for a
+              recommendation.
+            </p>
+            <dl>
+              <div>
+                <dt>First Contentful Paint</dt>
+                <dd>
+                  When the first text or image appears. Aim for 1,800 ms or
+                  less. Check initial HTML delivery and blocking CSS.
+                </dd>
+              </div>
+              <div>
+                <dt>Largest Contentful Paint</dt>
+                <dd>
+                  When the largest visible image or text block renders. Aim for
+                  2,500 ms or less. Check the hero image request and font
+                  loading.
+                </dd>
+              </div>
+              <div>
+                <dt>Total Blocking Time</dt>
+                <dd>
+                  Time spent beyond the first 50 ms of long tasks during
+                  loading. Aim for 200 ms or less. Profile expensive scripts.
+                </dd>
+              </div>
+              <div>
+                <dt>Cumulative Layout Shift</dt>
+                <dd>
+                  A unitless measure of unexpected movement. Aim for 0.1 or
+                  less. Reserve space for images and embeds.
+                </dd>
+              </div>
+            </dl>
+            <p>
+              Interaction to Next Paint depends on real interactions. Use field
+              data to evaluate INP. CrawlScope reports Total Blocking Time
+              separately.
+            </p>
+          </>,
+        ],
+        [
+          "audit-checks",
+          "Audit checks",
+          <>
+            <p>
+              Search for a selector, resource URL or check name. Use the
+              category menu to narrow the list. The checks you see depend on the
+              elements Lighthouse and the HTML parser can evaluate.
+            </p>
+            <dl>
+              {[
+                [
+                  "Performance",
+                  "Loading, script execution, image delivery and layout stability.",
+                ],
+                [
+                  "Accessibility",
+                  "Labels, keyboard targets, language and contrast. Follow up with manual assistive technology testing.",
+                ],
+                [
+                  "Best Practices",
+                  "Browser errors, modern APIs and connection quality.",
+                ],
+                [
+                  "SEO",
+                  "Titles, descriptions, link text, canonical URLs and indexing directives.",
+                ],
+                [
+                  "Technical",
+                  "Viewport configuration and transport checks when the page source is available.",
+                ],
+                [
+                  "Content",
+                  "Heading structure, primary heading text and social preview metadata.",
+                ],
+              ].map(([name, description]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{description}</dd>
                 </div>
-                <div className="space-y-4 pl-11">
-                  {s.content.map((c) => (
-                    <div
-                      key={c.heading}
-                      className="bg-white/60 backdrop-blur-sm border border-white/80 rounded-xl p-5 shadow-sm shadow-slate-200/40"
-                    >
-                      <h3 className="text-[13.5px] font-semibold text-slate-900 mb-2">
-                        {c.heading}
-                      </h3>
-                      <p className="text-[12.5px] text-slate-500 leading-relaxed">
-                        {c.body}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
+              ))}
+            </dl>
+          </>,
+        ],
+        [
+          "priority-fixes",
+          "Prioritizing fixes",
+          <>
+            <h3>Issue, Review and Passed</h3>
+            <p>
+              Start with Issue for failed checks. Review contains suggestions
+              that need context, such as whether a page should be indexed.
+              Passed records the checks that met the threshold on this run.
+            </p>
+            <h3>Work from the evidence</h3>
+            <p>
+              Open an item for the affected selector, snippet or resource when
+              available. For example, if the report flags an unnamed icon
+              button, inspect its accessible name, add a descriptive label, and
+              confirm the new name in the browser accessibility tree. Rescan the
+              same device profile.
+            </p>
+          </>,
+        ],
+        [
+          "exporting",
+          "Exporting reports",
+          <>
+            <p>
+              Use Export in the report toolbar. Save the file before rescanning
+              because previous results are not stored in a report library.
+            </p>
+            <dl>
+              <div>
+                <dt>Markdown</dt>
+                <dd>
+                  Text findings and fixes for project issues or pull requests.
+                </dd>
+              </div>
+              <div>
+                <dt>HTML</dt>
+                <dd>
+                  A standalone, readable text report that opens in a browser.
+                </dd>
+              </div>
+              <div>
+                <dt>JSON</dt>
+                <dd>
+                  Structured data for integrations, including available
+                  screenshots. See the <a href="/api-page">API reference</a>.
+                </dd>
+              </div>
+              <div>
+                <dt>Print or PDF</dt>
+                <dd>
+                  Print the filtered view with details expanded. Clear filters
+                  first if you want every check.
+                </dd>
+              </div>
+            </dl>
+          </>,
+        ],
+        [
+          "troubleshooting",
+          "Troubleshooting",
+          <>
+            <h3>Limited data available</h3>
+            <p>
+              Verification, a restricted response or a non-HTML page can prevent
+              an audit. CrawlScope withholds detected challenge content and
+              scores. If you own the site, open it normally and run Lighthouse
+              in DevTools after verification.
+            </p>
+            <h3>Partial results</h3>
+            <p>
+              If Lighthouse stops early, the rendered document may still support
+              page checks. An HTML-only result has no browser measurements and
+              can miss text inserted by JavaScript. Check the final destination,
+              then try that address directly.
+            </p>
+            <h3>Audit interrupted</h3>
+            <p>
+              Confirm the spelling and availability of the URL. If the scanner
+              is busy, wait for an active audit to finish. A deployment with a
+              shorter function timeout may close the connection early.
+            </p>
+          </>,
+        ],
+      ]}
+    />
   );
 }

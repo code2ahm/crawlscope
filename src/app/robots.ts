@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/metadata";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -9,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/scan"],
       },
     ],
-    sitemap: "https://crawlscope.vercel.app/sitemap.xml",
+    sitemap: siteUrl + "/sitemap.xml",
   };
 }
