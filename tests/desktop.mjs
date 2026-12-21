@@ -38,12 +38,15 @@ try {
   await p.keyboard.press("ArrowDown");
   await p.keyboard.press("Enter");
   await p.waitForSelector(".findings .picker[data-state=closed]");
-  await p.click(".actions .picker");
-  await p.waitForSelector("[role=menuitem]");
-  console.log(
-    "Export options:",
-    await p.$$eval("[role=menuitem]", (rows) => rows.map((r) => r.textContent)),
+  await p.waitForSelector(".popup", { hidden: true });
+  await p.click(".actions [aria-haspopup=dialog]");
+  await p.waitForSelector("dialog[open]");
+  assert.equal(
+    await p.$eval("dialog a,dialog [role=menuitem]", (els) => els.length),
+    0,
   );
+  await p.keyboard.press("Escape");
+  await p.waitForSelector("dialog", { hidden: true });
 } finally {
   await browser.close();
 }

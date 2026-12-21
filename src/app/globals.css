@@ -577,7 +577,7 @@ aside {
   gap: 8px;
   flex-wrap: wrap;
 }
-.actions > * {
+.actions > :is(button, a) {
   font-size: 13px;
   padding: 10px 13px;
 }
@@ -943,7 +943,7 @@ dd {
     padding: 7px 6px;
     font-size: 12px;
   }
-  .actions > * {
+  .actions > :is(button, a) {
     padding: 9px;
     font-size: 12px;
     gap: 5px;

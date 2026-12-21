@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   "/features",
   "Website audit features",
-  "Explore Lighthouse scoring, page speed metrics, search visibility checks, accessibility findings, viewport previews and report exports in CrawlScope.",
+  "Explore Lighthouse scoring, page speed metrics, search visibility checks, accessibility findings, and viewport previews in CrawlScope.",
 );
 import {
   ArrowRight,
@@ -157,8 +157,8 @@ export default function Features() {
           </ol>
         </section>
         <section className="formats">
-          <h2>Take the findings with you</h2>
-          <p>Choose a format for the people who will use the report.</p>
+          <h2>Premium exports are coming soon</h2>
+          <p>Planned formats for downloading and sharing audit reports.</p>
           <div>
             {(
               [

@@ -11,15 +11,11 @@ import {
   Search,
   Code2,
   FileText,
-  FileJson,
-  FileCode2,
-  Printer,
   Camera,
   ChartNoAxesColumn,
   ListChecks,
   ChevronDown,
   RefreshCw,
-  Download,
   CheckCircle2,
   AlertCircle,
   AlertTriangle,
@@ -36,7 +32,7 @@ import {
   type Finding,
 } from "@/types/audit";
 import { Picker } from "./Picker";
-import { download } from "@/lib/export";
+import { PremiumExport } from "./PremiumExport";
 
 import { summarize, comparisonNote } from "@/lib/summary";
 function ScoreRing({ score }: { score?: number }) {
@@ -318,17 +314,7 @@ export function ResultsDashboard({
               Rescan
             </button>
           )}
-          <Picker
-            label="Export"
-            action={Download}
-            items={[
-              ["JSON", "JSON", FileJson],
-              ["Markdown", "Markdown", FileText],
-              ["HTML", "HTML", FileCode2],
-              ["Print / PDF", "Print or PDF", Printer],
-            ]}
-            onChoose={(key) => download(r, key, sample)}
-          />
+          <PremiumExport />
           <a className="primary" href="/">
             New audit <ArrowRight size={16} />
           </a>

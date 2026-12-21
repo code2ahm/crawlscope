@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   "/privacy",
   "Privacy policy",
-  "Learn how CrawlScope processes submitted URLs, website content and screenshots, and what to consider before sharing an exported audit report.",
+  "Learn how CrawlScope processes submitted URLs, website content and screenshots, and what to consider before sharing an audit report.",
 );
 import { Guide } from "@/components/Guide";
 
@@ -58,7 +58,7 @@ export default function Privacy() {
             <p>
               The address you enter becomes part of the scan URL. It may remain
               in browser history or synced browsing records. Clear that history
-              and delete local exports separately if needed.
+              if needed.
             </p>
           </>,
         ],
@@ -73,9 +73,9 @@ export default function Privacy() {
               before sharing it.
             </p>
             <p>
-              JSON can include image data. A PDF can include the selected
-              preview. Exported files remain under your control on the device or
-              storage service where you save them.
+              Report exports are planned for CrawlScope Premium. If you save a
+              copy using your browser, that file stays on the device or storage
+              service you choose.
             </p>
           </>,
         ],

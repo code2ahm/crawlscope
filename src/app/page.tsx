@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   "/",
   "CrawlScope | Free Website Audit for SEO, Speed and Accessibility",
-  "Run a free desktop or mobile Lighthouse audit. Find performance, SEO and accessibility issues, review suggested fixes and export your report. No sign-up needed.",
+  "Run a free desktop or mobile Lighthouse audit. Find performance, SEO and accessibility issues, and review suggested fixes. No sign-up needed.",
 );
 import { LandingPage } from "@/components/LandingPage";
 import { Sample } from "@/components/Sample";

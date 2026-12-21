@@ -2,7 +2,7 @@
   "name": "CrawlScope",
   "short_name": "CrawlScope",
   "id": "/",
-  "description": "Audit desktop and mobile pages for performance, accessibility, SEO and best practices. Review prioritized fixes and export reports.",
+  "description": "Audit desktop and mobile pages for performance, accessibility, SEO and best practices. Review prioritized fixes.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

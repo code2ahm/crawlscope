@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   "/docs",
   "Website audit guide",
-  "Learn how to run a desktop or mobile audit, interpret Lighthouse scores, compare repeated scans, investigate partial results and export your findings.",
+  "Learn how to run a desktop or mobile audit, interpret Lighthouse scores, compare repeated scans, and investigate partial results.",
 );
 import { Guide } from "@/components/Guide";
 import { comparisonNote } from "@/lib/summary";
@@ -203,11 +203,12 @@ export default function Docs() {
         ],
         [
           "exporting",
-          "Exporting reports",
+          "Premium exports",
           <>
             <p>
-              Use Export in the report toolbar. Save the file before rescanning
-              because previous results are not stored in a report library.
+              Report exports are coming soon to CrawlScope Premium. The
+              following formats are planned. Scanning and reading findings
+              remain free.
             </p>
             <dl>
               <div>

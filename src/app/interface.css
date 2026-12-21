@@ -891,7 +891,7 @@ body:has(.workspace) header {
   .workspace h2 {
     font-size: 16px;
   }
-  .workspace .actions > * {
+  .workspace .actions > :is(button, a) {
     padding: 9px 8px;
   }
   .live {
@@ -911,7 +911,7 @@ body:has(.workspace) header {
   .workspace .actions {
     gap: 4px;
   }
-  .workspace .actions > * {
+  .workspace .actions > :is(button, a) {
     padding: 8px 6px;
   }
   .workspace .scores > div {
@@ -1241,7 +1241,7 @@ main details summary svg:last-child {
     display: flex;
     gap: 7px;
   }
-  .workspace .reportHead .actions > * {
+  .workspace .reportHead .actions > :is(button, a) {
     flex: 1;
     white-space: nowrap;
   }
@@ -1250,7 +1250,7 @@ main details summary svg:last-child {
   .runMeta time {
     flex-basis: 100%;
   }
-  .workspace .reportHead .actions > * {
+  .workspace .reportHead .actions > :is(button, a) {
     padding: 9px 5px;
     font-size: 11px;
   }

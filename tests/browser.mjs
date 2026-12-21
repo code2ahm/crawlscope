@@ -42,6 +42,24 @@ try {
     await verifyMetadata("/" + path);
     for (const width of [1440, 390]) {
       await page.setViewport({ width, height: 950 });
+      if (path === "sample") {
+        await page.click(".actions [aria-haspopup=dialog]");
+        await page.waitForSelector("dialog[open]");
+        await page.$eval("dialog", async (node) => {
+          await Promise.all(node.getAnimations().map((a) => a.finished));
+        });
+        assert.equal(await page.$$eval("dialog li", (els) => els.length), 4);
+        assert.equal(
+          await page.$$eval(
+            "dialog a,dialog [role=menuitem]",
+            (els) => els.length,
+          ),
+          0,
+        );
+        await page.screenshot({ path: ".cache/premium" + width + ".png" });
+        await page.keyboard.press("Escape");
+        await page.waitForSelector("dialog", { hidden: true });
+      }
       if (path === "sample" && width === 1440) {
         const center = await page.$eval(".average", (el) => {
           const rect = el.getBoundingClientRect();
@@ -153,6 +171,14 @@ try {
     await page.evaluate(() => document.documentElement.scrollWidth),
     390,
   );
+  await page.click(".actions [aria-haspopup=dialog]");
+  await page.waitForSelector("dialog[open]");
+  assert.match(
+    await page.$eval("dialog", (el) => el.textContent),
+    /Coming soon/i,
+  );
+  await page.click("dialog .primary");
+  await page.waitForSelector("dialog", { hidden: true });
   await page.setRequestInterception(true);
   page.on("request", async (req) => {
     if (!req.url().endsWith("/api/scan")) return req.continue();
